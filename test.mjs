@@ -7,6 +7,9 @@ for (const value of [undefined,null,NaN,Infinity,-.1,1.2,'0.9']) assert.throws((
 assert.equal(recent([{mes:'hidden'},{mes:'skip',is_system:true},{mes:'<think>secret</think>good'}],1,99),'AI: good');
 assert.equal(recent([{mes:'abcdef'}],1,3),'def');
 let n=0, score=.79;
+const reports=[];
+globalThis.STKeyringV2={currentSelection:()=>({selectedPreset:'Story'}),recordUse:r=>reports.push(r)};
+globalThis.localStorage={getItem:()=>'test-salt'};
 globalThis.fetch=async(url,options)=>{
     n++;
     assert.equal(url,'https://api.typesafe.ai/v1/systemone');
@@ -25,7 +28,7 @@ const setup=new Function('recent','passed','jev','currentTask','getContext','$',
 const extension_settings={},is_send_press=false,selected_group=false,waitUntilCondition=async()=>{};
 let checkCounter=0;
 ${engine}
-sessionKey="demo";return {checkTaskCompleted,prefs};`);
+sessionKey="demo-key-for-test";return {checkTaskCompleted,prefs};`);
 const api=setup(recent,passed,jev,task,()=>ctx,()=>ui,{addEventListener(){}},{success(){},info(){},error(){}});
 assert.equal(await api.checkTaskCompleted(),'false');
 assert.equal(n,0);
@@ -33,9 +36,11 @@ task.elapsedMessages=2;
 assert.equal(await api.checkTaskCompleted(),'false');
 assert.equal(await api.checkTaskCompleted(),'false');
 assert.equal(n,1);
+assert.equal(reports.length,1);
 api.prefs.threshold=79;
 assert.equal(await api.checkTaskCompleted(),'true');
 assert.equal(n,1);
+assert.equal(reports.length,1);
 assert.ok(task.completed);
 task.completed=false;
 ctx.chatId='2';
@@ -47,4 +52,7 @@ assert.ok(!task.completed);
 globalThis.fetch=async()=>new Response(null,{status:402});
 assert.equal(await api.checkTaskCompleted(),'false');
 assert.ok(!task.completed);
+assert.equal(reports.length,2); // valid response, then valid response after chat change
+assert.ok(reports.every(r=>r.selectedPreset==='Story' && r.hash.length===64));
+assert.ok(!JSON.stringify(reports).includes('demo-key-for-test'));
 console.log('PASS');

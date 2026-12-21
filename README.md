@@ -1,4 +1,4 @@
-# SuperObjective 한국어 · Jev 1.0.0-ko.2
+# SuperObjective 한국어 · Jev 1.0.0-ko.3
 
 2026-12-21 수정. 원작 ForgottenGlory · https://github.com/ForgottenGlory/ST-SuperObjective
 AGPL-3.0 원본 라이선스와 수정 소스 전체를 포함합니다.
@@ -22,3 +22,6 @@ Jev에는 현재 과제 설명과 최근 대화(기본 3개, 끝에서 최대 1,
 ## 검증
 
 Node 24에서 node test.mjs 로 모의 테스트를 실행합니다. 실서비스 호출이나 과금이 없습니다. SillyTavern 실환경 및 외부 모델 연동은 미검증입니다.
+
+## 열쇠고리 2.0 연동
+두 확장이 모두 활성화된 HTTPS 또는 localhost 환경에서 Jev 응답이 유효할 때만 키 해시, 끝 4자리, 작업명 및 호출 당시 선택한 프로필과 프리셋 이름을 열쇠고리에 전달합니다. 키 원문과 대화는 전달하지 않습니다. 테스트는 별도 표시하며 캐시 재사용은 기록하지 않습니다. Jev는 프로필이나 프리셋을 적용하지 않습니다. 이력은 열쇠고리에서 삭제할 수 있습니다.

@@ -304,10 +304,34 @@ async function planTasks(prompt) {
         return result;
     } catch { toastr.error('과제를 생성하지 못했습니다. 연결 및 번호 목록 형식을 확인하세요.'); }
 }
+function jevUsage(key,test) {
+    try {
+        const tracker=globalThis.STKeyringV2;
+        if (!tracker || !key || !globalThis.crypto?.subtle) return;
+        const selection=tracker.currentSelection();
+        let salt=localStorage.getItem('keyring.v1.salt');
+        if (!salt) {
+            salt=crypto.randomUUID();
+            localStorage.setItem('keyring.v1.salt',salt);
+        }
+        const mask=key.slice(-4);
+        const digest=crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+'|'+key)).catch(()=>null);
+        return async ()=>{
+            try {
+                const bytes=await digest;
+                if(!bytes || key.length<8) return;
+                const hash=Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
+                tracker.recordUse({...selection,hash,mask,service:'TypeSafe Jev',extension:'SuperObjective KO',operation:test?'연결 테스트':'과제 판정'});
+            } catch { /* Usage history is optional. */ }
+        };
+    } catch { return; }
+}
 async function judge(state,task,test=false) {
     if (prefs.judge==='jev') {
+        const report=jevUsage(sessionKey,test);
         const score=await jev(sessionKey,prefs.model,state,task);
         passed(score,prefs.threshold);
+        await report?.();
         return score;
     }
     const question=test?'Did Kim arrive? Reply true or false.':substituteParamsPrompts(objectivePrompts.checkTaskCompleted,true);

@@ -1,0 +1,12 @@
+{
+  "display_name": "SuperObjective 한국어 · Jev",
+  "loading_order": 5,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "css": "style.css",
+  "author": "ForgottenGlory",
+  "version": "1.0.0-ko.2",
+  "homePage": "https://github.com/pabicori/SuperObjective_KO",
+  "auto_update": true
+}

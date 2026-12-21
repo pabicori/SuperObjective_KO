@@ -1,0 +1,112 @@
+<div id="objective_contents" class="objective-settings">
+<div class="inline-drawer">
+<div class="inline-drawer-toggle inline-drawer-header">
+<div class="flex-container alignitemscenter margin0">
+<b>SuperObjective</b>
+<i id="objectiveExtensionPopoutButton" class="fa-solid fa-window-restore menu_button margin0"></i>
+</div>
+<div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+</div>
+<div class="inline-drawer-content">
+<div id="objectiveExtensionDrawerContents">
+<details id="so-ko">
+<summary>모델 및 토큰 설정</summary>
+<label>목표·하위 과제 생성<select class="text_pole" data-so="plan"></select></label>
+<label>완료 판정<select class="text_pole" data-so="judge"></select></label>
+<div id="so-jev">
+<label>Jev 모델<input class="text_pole" data-so="model" maxlength="64"></label>
+<label>Jev API 키<input class="text_pole" type="password" id="so-key" autocomplete="off" placeholder="새로고침 시 초기화"></label>
+<small>판정 시 현재 과제와 최근 대화 일부를 TypeSafe로 전송합니다.</small>
+<label>완료 기준 <b id="so-percent"></b><input type="range" min="50" max="100" step="1" data-so="threshold"></label>
+</div>
+<label>최근 메시지 수<input class="text_pole" type="number" min="1" max="20" data-so="count"></label>
+<label>대화 최대 글자 수<input class="text_pole" type="number" min="100" max="12000" data-so="limit"></label>
+<button type="button" id="so-test" class="menu_button">판정 연결 테스트</button>
+<small id="so-status" aria-live="polite"></small>
+</details>
+<label for="objective-text"><small>목표를 입력하고 과제를 생성하면 AI가 대화 속에서 순서대로 진행합니다.</small></label>
+<textarea id="objective-text" type="text" class="text_pole textarea_compact" rows="4"></textarea>
+<div class="objective_block flex-container">
+<input id="objective-generate" class="menu_button" type="submit" value="과제 자동 생성" />
+<input id="objective-generate-more" class="menu_button" type="submit" value="과제 추가 생성" />
+<input id="objective-clear" class="menu_button" type="submit" value="과제 비우기" />
+<label class="checkbox_label"><input id="objective-hide-tasks" type="checkbox">과제 숨기기</label>
+</div>
+<div id="objective-parent" class="objective_block flex-container">
+<i class="objective-task-button fa-solid fa-circle-left fa-2x" title="상위 과제로 이동"></i>
+<small>상위 과제로 이동</small>
+</div>
+<!-- Progress bar will be inserted here by JavaScript -->
+<!-- Filter and sort controls will be inserted here by JavaScript -->
+<div id="objective-tasks">
+</div>
+<div class="objective_block marginBottom10">
+<div class="objective_block objective_block_control flex1 flexFlowColumn">
+<label for="objective-chat-depth">채팅 내 삽입 깊이</label>
+<input id="objective-chat-depth" class="text_pole widthUnset" type="number" min="0" max="99" />
+</div>
+<br>
+<div class="objective_block objective_block_control flex1">
+<label for="objective-check-frequency">완료 판정 간격</label>
+<input id="objective-check-frequency" class="text_pole widthUnset" type="number" min="0" max="99" />
+<small>(0이면 자동 판정 끄기)</small>
+</div>
+</div>
+<div class="objective_block_control flex-container alignitemscenter marginBottom10">
+<label class="checkbox_label"><input id="objective-swipes-decrement" type="checkbox">스와이프도 판정 간격에 포함</label>
+</div>
+<span> 다음 판정까지 남은 메시지 수 <span id="objective-counter">0</span></span>
+<div class="objective_block objective_block_control flex1 marginBottom10">
+<label for="objective-injection-frequency">과제 삽입 간격</label>
+<input id="objective-injection-frequency" class="text_pole widthUnset" type="number" min="1" max="99" value="1" />
+<small>(메시지 수 기준)</small>
+</div>
+<div class="objective_block objective_block_control flex1 marginBottom10">
+<label for="objective-prompt-role">과제 삽입 역할</label>
+<select id="objective-prompt-role" class="text_pole">
+<option value="assistant">어시스턴트</option>
+<option value="user">사용자</option>
+<option value="system">시스템</option>
+</select>
+<small>(대화에 과제를 삽입할 때 사용할 역할)</small>
+</div>
+<!-- Recently completed tasks settings -->
+<div class="objective_block marginTop10">
+<div class="objective_block_control flex-container alignitemscenter">
+<label class="checkbox_label"><input id="objective-show-completed" type="checkbox">완료 과제 포함</label>
+</div>
+<div class="objective_block_control flex-container alignitemscenter">
+<label for="objective-completed-count">포함할 완료 과제 수</label>
+<input id="objective-completed-count" class="text_pole widthUnset" type="number" min="1" max="10" value="3" />
+<input id="objective-view-completed" class="menu_button" type="button" value="과제 보기" />
+<input id="objective-purge-completed" class="menu_button" type="button" value="과제 기록 정리" />
+</div>
+</div>
+<!-- Upcoming tasks settings -->
+<div class="objective_block marginTop10">
+<div class="objective_block_control flex-container alignitemscenter">
+<label class="checkbox_label"><input id="objective-show-upcoming" type="checkbox">예정 과제 포함</label>
+</div>
+<div class="objective_block_control flex-container alignitemscenter">
+<label for="objective-upcoming-count">포함할 예정 과제 수</label>
+<input id="objective-upcoming-count" class="text_pole widthUnset" type="number" min="1" max="10" value="3" />
+<input id="objective-view-upcoming" class="menu_button" type="button" value="과제 보기" />
+<input id="objective-purge-upcoming" class="menu_button" type="button" value="과제 기록 정리" />
+</div>
+</div>
+<!-- Task management buttons -->
+<div class="objective_block flex-container flexWrap">
+<input id="objective_prompt_edit" class="menu_button" type="submit" value="프롬프트 관리" />
+<input id="objective_templates" class="menu_button" type="submit" value="템플릿 관리" />
+</div>
+<!-- Export/Import and Statistics buttons -->
+<div class="objective_block flex-container flexWrap marginTop10">
+<input id="objective_export" class="menu_button" type="submit" value="과제 내보내기" />
+<input id="objective_import" class="menu_button" type="submit" value="과제 가져오기" />
+<input id="objective_statistics" class="menu_button" type="submit" value="통계" />
+</div>
+<hr class="sysHR">
+</div>
+</div>
+</div>
+</div>
